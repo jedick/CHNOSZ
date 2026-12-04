@@ -151,8 +151,9 @@ Ellipses represent data sources and rectangles represent functions.
 Bold arrows and functions show the most common workflows (described in italic legends).
 Dashed arrows represent internal flows of data.
 
-<!-- https://stackoverflow.com/questions/14675913/how-to-change-image-size-markdown -->
-![Flow diagram for CHNOSZ](CHNOSZ.png){ width=75% }
+```{r flow_diagram, echo=FALSE, fig.margin=FALSE, fig.width=8}
+knitr::include_graphics("CHNOSZ.png")
+```
 
 CHNOSZ offers several primary functions for thermodynamic analysis:
 
