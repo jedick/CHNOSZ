@@ -18,6 +18,18 @@
 \newcommand{\Psat}{\ifelse{latex}{\eqn{P_{\mathrm{SAT}}}}{\ifelse{html}{\out{<i>P</i><sub>SAT</sub>}}{Psat}}}
 \newcommand{\doiref}{\href{https://doi.org/#1}{#2}}
 
+\section{Changes in CHNOSZ version 2.3.0-6 (2026-12-28)}{
+
+    \itemize{
+
+      \item Fix name of squalane (was incorrectly listed as squalene) in
+      \code{abbrv} column of \file{organic_cr.csv} and \file{organic_liq.csv}
+      and \code{compound} column of \file{RH98_Table15.csv}.
+
+    }
+
+}
+
 \section{Changes in CHNOSZ version 2.3.0 (2026-08-31)}{
 
   \subsection{DEMOS}{
