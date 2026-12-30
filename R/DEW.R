@@ -171,7 +171,10 @@ calculate_drhodP <- function(density, temperature) {
   D <- 0.0170609505 - 0.0146355822 / (Tr * Tr) + 0.0579768283 / (Tr * Tr * Tr)
   E <- -0.000841246372 + 0.00495186474 / (Tr * Tr) - 0.00916248538 / (Tr * Tr * Tr)
   f <- -0.100358152 / Tr
-  g <- 0.0105999998 * Tr
+  # Fix from https://github.com/jedick/CHNOSZ/issues/10  20261230
+  # This was erroneously g <- 0.0105999998 * Tr (apparently copied from gamma in the exponential term of ZD05 Eq. 9)
+  # Correct value confirmed in Eq. 10f and Table 5 of Zhang and Duang, 2005 (https://doi.org/10.1016/j.pepi.2004.11.003)
+  g <- -0.00182674744 * Tr
 
   delta <- 1 + B / Vr + C / (Vr^2) + D / Vr^4 + E / Vr^5 + (f / (Vr^2) + g / Vr^4) * exp(-0.0105999998 / Vr^2)
 

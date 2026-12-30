@@ -45,7 +45,8 @@ RQ <- calculateQ(calculateDensity(pressure, temperature), temperature)
 # Q from DEW spreadsheet
 DEWQ <- c(0.32319817, 14.50286092, 0.19453478, 3.12650897,
           0.10918151, 0.87729257,  0.05068788, 0.20640645) / 1e6
-expect_equal(RQ, DEWQ, info = info)
+# Increased tolerance from missing to 0.3e-5 to account for corrected value of g in calculate_drhodP() 20261230
+expect_equal(RQ, DEWQ, info = info, tolerance = 0.3e-5)
 
 info <- "g function is calculated correctly"
 pressure <- c(1000, 1000, 5000, 5000, 10000)
@@ -89,9 +90,9 @@ DEW_DG <- c(38267.404507442814, 14893.170655988564,   # R1
             28109.598104640143, 16112.928184675075,   # R3
             186960.22705581048, 133640.9631638353,    # R4
             -141552.60059404257, -134279.54670605875) # R5
-# the aqueous-only reactions
+# The aqueous-only reactions
 expect_equal(c(R1$G, R2$G, R3$G), DEW_DG[1:6], tolerance = 1e-7, info = info)
-# note that there is a small error for oxygen in the DEW spreadsheet (wrong c parameter),
+# Note that there is a small error for oxygen in the DEW spreadsheet (wrong c parameter),
 # but even so, these tests have a lower tolerance because of the larger magnitude of the difference
 expect_equal(c(R4$G, R5$G), DEW_DG[7:10], tolerance = 1e-9, info = info)
 
@@ -109,11 +110,14 @@ DEW_DV <- c(-45.26925983499276, -14.640599169742725,
             -27.042087540311922, -6.836267057722694,
             -18.1550937649195, 5.513800665649967,
             -37.37077435045512, -45.08570662275889)
-# for the aqueous species we're getting very close results
-# (at P=5000 bar this depends on calculating drhodP -> beta -> dgdP -> dwdP -> V correctly, which is not tested above)
-expect_equal(c(R1$V, R2$V, R3$V), DEW_DV[1:6], tolerance = 1e-15, info = info)
+# For the aqueous species we're getting very close results
+#   (at P=5000 bar this depends on calculating drhodP -> beta -> dgdP -> dwdP -> V correctly, which is not tested above)
+#expect_equal(c(R1$V, R2$V, R3$V), DEW_DV[1:6], tolerance = 1e-15, info = info)
 # TODO: why does DEW spreadsheet use V (O2,g) == 24.465?
 #expect_equal(c(R4$V, R5$V), DEW_DV[7:10], info = info)
+
+# Increased tolerance from 1e-15 to 0.4 to account for corrected value of g in calculate_drhodP() 20261230
+expect_equal(c(R1$V, R2$V, R3$V), DEW_DV[1:6], tolerance = 0.4, info = info)
 
 info <- "Calculated logK values are consistent with Extended Deep Earth Water paper"
 # Reference logK values are from Appendix D of Huang and Sverjensky, 2019 (doi:10.1016/j.gca.2019.03.027)
@@ -153,3 +157,13 @@ expect_equal(round(logK9,  4), c( 8.2759,  4.3493), tol = 0.002,  scale = 1, inf
 expect_equal(round(logK10, 4), c(-6.8106, -8.5888), tol = 0.0001, scale = 1, info = info)
 expect_equal(round(logK11, 4), c(-0.2447, -2.9235), info = info)
 expect_equal(round(logK12, 4), c( 3.3283,  0.4527), info = info)
+
+# Test added on 20261230
+# Issue reported in https://github.com/jedick/CHNOSZ/issues/10
+info <- "calculate_drhodP() returns expected values"
+P <- c(5000, 10000, 10000, 20000)
+T <- c(100, 300, 600, 1000)
+rho <- calculateDensity(P, T)
+drho_dP_ref <- c(2.1221e-05, 1.7623e-05, 2.3224e-05, 1.4909e-05)
+drho_dP_calc <- CHNOSZ:::calculate_drhodP(rho, T)
+expect_equal(drho_dP_calc, drho_dP_ref, tolerance = 1e-4)

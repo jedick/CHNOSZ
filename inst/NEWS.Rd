@@ -18,13 +18,19 @@
 \newcommand{\Psat}{\ifelse{latex}{\eqn{P_{\mathrm{SAT}}}}{\ifelse{html}{\out{<i>P</i><sub>SAT</sub>}}{Psat}}}
 \newcommand{\doiref}{\href{https://doi.org/#1}{#2}}
 
-\section{Changes in CHNOSZ version 2.3.0-6 (2026-12-28)}{
+\section{Changes in CHNOSZ version 2.3.0-7 (2026-12-30)}{
 
     \itemize{
 
-      \item Fix name of squalane (was incorrectly listed as squalene) in
+      \item OBIGT: Fix name of squalane (was incorrectly listed as squalene) in
       \code{abbrv} column of \file{organic_cr.csv} and \file{organic_liq.csv}
-      and \code{compound} column of \file{RH98_Table15.csv}.
+      and \code{compound} column of \file{RH98_Table15.csv}.  Reported in
+      \href{https://github.com/jedick/CHNOSZ/discussions/11}{Discussion 11}.
+
+      \item DEW: Fix \code{g} coefficient in \code{calculate_drhodP}; correct
+      value confirmed from \doiref{10.1016/j.pepi.2004.11.003}{Zhang and Duan
+        (2005)}. Reported in
+      \href{https://github.com/jedick/CHNOSZ/issues/10}{Issue 10}.
 
     }
 
