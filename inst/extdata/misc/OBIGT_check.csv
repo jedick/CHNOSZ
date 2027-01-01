@@ -267,6 +267,24 @@
 "OBIGT","carbazole","cr","cal",-43.39,,
 "OBIGT","triphenylene","cr","cal",,,541
 "OBIGT","deoxyadenosine","cr","cal",,,-2977
+"OBIGT","porphobilinogen","cr","J",,,688
+"OBIGT","hydroxymethylbilane","cr","J",,,2751
+"OBIGT","uroporphyrinogen III","cr","J",,,2751
+"OBIGT","coproporphyrinogen III","cr","J",,,2470
+"OBIGT","protoproporphyrinogen IX","cr","J",,,2336
+"OBIGT","protoproporphyrin IX","cr","J",,,2337
+"OBIGT","magnesium protoporphyrin IX","cr","J",,,2327
+"OBIGT","magnesium protoporphyrin IX monomethylester","cr","J",,,2387
+"OBIGT","divinyl-protochlorophyllide","cr","J",,,2387
+"OBIGT","divinyl chlorophyllide a","cr","J",,,2396
+"OBIGT","protochlorophyllide a","cr","J",,,2396
+"OBIGT","chlorophyllide a","cr","J",,,2391
+"OBIGT","chlorophylide b","cr","J",,,2390
+"OBIGT","chlorophyll a","cr","J",,,3766
+"OBIGT","chlorophyll b","cr","J",,,3762
+"OBIGT","phytyl diphosphate","cr","J",,,1373
+"OBIGT","S-adenosyl-L-methionine","cr","J",,,1027
+"OBIGT","S-adenosyl-L-homocysteine","cr","J",,,958
 "OBIGT","ethylene","gas","cal",-4.59,,
 "OBIGT","3,5-dimethylphenol","gas","cal",,,628
 "OBIGT","nonacontane","liq","cal",,,635

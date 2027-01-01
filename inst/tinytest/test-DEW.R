@@ -45,7 +45,7 @@ RQ <- calculateQ(calculateDensity(pressure, temperature), temperature)
 # Q from DEW spreadsheet
 DEWQ <- c(0.32319817, 14.50286092, 0.19453478, 3.12650897,
           0.10918151, 0.87729257,  0.05068788, 0.20640645) / 1e6
-# Increased tolerance from missing to 0.3e-5 to account for corrected value of g in calculate_drhodP() 20261230
+# Increased tolerance from missing to 0.3e-5 to account for corrected equation for g in calculate_drhodP() 20261230
 expect_equal(RQ, DEWQ, info = info, tolerance = 0.3e-5)
 
 info <- "g function is calculated correctly"
@@ -116,7 +116,7 @@ DEW_DV <- c(-45.26925983499276, -14.640599169742725,
 # TODO: why does DEW spreadsheet use V (O2,g) == 24.465?
 #expect_equal(c(R4$V, R5$V), DEW_DV[7:10], info = info)
 
-# Increased tolerance from 1e-15 to 0.4 to account for corrected value of g in calculate_drhodP() 20261230
+# Increased tolerance from 1e-15 to 0.4 to account for corrected equation for g in calculate_drhodP() 20261230
 expect_equal(c(R1$V, R2$V, R3$V), DEW_DV[1:6], tolerance = 0.4, info = info)
 
 info <- "Calculated logK values are consistent with Extended Deep Earth Water paper"
