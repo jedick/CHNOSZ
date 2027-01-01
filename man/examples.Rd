@@ -60,6 +60,7 @@ The package demos are described below.
     \item{neodymium}{Solubility of multiple Nd minerals (Migdisov et al., 2016)}
     \item{chalcocite}{Solubility of chalcocite and gold (Trofimov et al., 2023)}
     \item{ATP_hydrolysis}{Biochemical standard state Gibbs energy of ATP hydrolysis (Alberty, 2003)}
+    \item{chlorophyll}{Chlorophyll biosynthesis (data from Popović et al., 2026)}
   }
 
 
@@ -130,6 +131,8 @@ Manning CE, Shock EL, Sverjensky DA. 2013. The chemistry of carbon in aqueous fl
 Migdisov A, Williams-Jones AE, Brugger J, Caporuscio FA. 2016. Hydrothermal transport, deposition, and fractionation of the REE: Experimental data and thermodynamic calculations. \emph{Chem Geol} \bold{439}: 13--42. \doi{10.1016/j.chemgeo.2016.06.005}
 
 Migdisov A, Bastrakov E, Alcorn C, Reece M, Boukhalfa H, Caporuscio FA, Jove-Colon C. 2025. A spectroscopic study of the stability of uranyl-carbonate complexes at 25--150°C and re-visiting the data available for uranyl-chloride, uranyl-sulfate, and uranyl-hydroxide species. \emph{Geochim Cosmochim Acta} \bold{406}: 326--339. \doi{10.1016/j.gca.2024.04.023}
+
+Popović ME, Tadić V, Pantović Pavlović M. 2026. How old is photosynthesis? Thermodynamic analysis of chlorophyll molecule, biosynthesis and evolution. \emph{BioSystems} \bold{268}: 105917. \doi{10.1016/j.biosystems.2026.105917}
 
 Pourbaix M. 1974. \emph{Atlas of Electrochemical Equilibria in Aqueous Solutions}. Houston, TX: NACE; Brussels: CEBELCOR. \url{https://search.worldcat.org/title/563921897}
 

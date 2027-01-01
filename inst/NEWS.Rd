@@ -18,12 +18,15 @@
 \newcommand{\Psat}{\ifelse{latex}{\eqn{P_{\mathrm{SAT}}}}{\ifelse{html}{\out{<i>P</i><sub>SAT</sub>}}{Psat}}}
 \newcommand{\doiref}{\href{https://doi.org/#1}{#2}}
 
-\section{Changes in CHNOSZ version 2.3.0-8 (2027-01-01)}{
+\section{Changes in CHNOSZ version 2.3.0-9 (2027-01-01)}{
 
     \itemize{
 
       \item OBIGT: Add chlorophyll and metabolic intermediates from
       \doiref{10.1016/j.biosystems.2026.105917}{Popović et al. (2026)}.
+
+      \item Add \file{demo/chlorophyll.R} for chlorophyll biosynthesis, using
+      data from Popović et al. (2026).
 
       \item OBIGT: Fix name of squalane (was incorrectly listed as squalene) in
       \code{abbrv} column of \file{organic_cr.csv} and \file{organic_liq.csv}
@@ -31,8 +34,8 @@
       Merancio for reporting this in
       \href{https://github.com/jedick/CHNOSZ/discussions/11}{Discussion 11}.
 
-      \item DEW: Fix coefficient in equation for \code{g} in
-      \code{calculate_drhodP}; correct value confirmed from
+      \item DEW: Fix coefficient in \code{g} equation in
+      \code{calculate_drhodP()}; cross-checked with the value from
       \doiref{10.1016/j.pepi.2004.11.003}{Zhang and Duan (2005)}. Thanks to
       Oortonaut for reporting this in
       \href{https://github.com/jedick/CHNOSZ/issues/10}{Issue 10}.

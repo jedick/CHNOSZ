@@ -36,7 +36,7 @@ stoich <- i2A(formula)
 write.csv(stoich, "stoich.csv")
 system("xz -f stoich.csv")
 
-- Rebuild extdata/misc/OBIGT_check.csv after all data updates:
+- Rebuild extdata/thermo/OBIGT_check.csv after all data updates:
   (not used elsewhere in CHNOSZ, but helpful to see which
   species entries have self inconsistencies):
 
